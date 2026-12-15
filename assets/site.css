@@ -177,14 +177,67 @@ strong { color: var(--ink); font-weight: 650; }
 .hero-copy { max-width: 39ch; padding-bottom: .35rem; }
 .hero-copy p { color: var(--muted); font-size: clamp(1.02rem, 1.45vw, 1.18rem); line-height: 1.7; }
 .hero-copy p + p { margin-top: 18px; }
-.hero--stack { min-height: min(82vh, 840px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.hero--stack { display: flex; flex-direction: column; align-items: flex-start; }
 .hero--stack h1 { max-width: 13ch; }
 .hero--stack .hero-copy { margin-top: 30px; }
-.hero-mark { width: min(100%, 560px); margin-top: clamp(28px, 5vw, 44px); }
-.hero-mark video { width: 100%; height: auto; display: block; }
+
+/* Full-width banner: video sits behind the hero copy and fades into the page background. */
+.hero-banner { position: relative; isolation: isolate; overflow: hidden; min-height: min(92vh, 920px); display: flex; align-items: flex-end; padding-bottom: clamp(40px, 8vw, 90px); }
+.hero-banner-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 85%);
+  mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 85%);
+}
+/* Scrim: darkens the lower portion of the video so the hero copy stays readable
+   regardless of the moss/flower colors passing behind it. */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(244,244,241,0) 0%, rgba(244,244,241,.25) 45%, rgba(244,244,241,.82) 78%, var(--bg) 100%);
+}
+.hero-banner .eyebrow, .hero-banner h1 { color: var(--ink); text-shadow: 0 2px 18px rgba(10,10,11,.25); }
+.hero-banner .hero-copy p { color: var(--muted); }
+.hero-banner .text-link { color: var(--ink); }
+.hero-banner .button-link { border-color: var(--ink); color: var(--ink); }
+.hero-banner .button-link:hover { background: var(--ink); color: var(--bg); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-banner::before {
+    background: linear-gradient(to bottom, rgba(10,10,11,0) 0%, rgba(10,10,11,.35) 45%, rgba(10,10,11,.88) 78%, var(--bg) 100%);
+  }
+  :root:not([data-theme="light"]) .hero-banner .eyebrow,
+  :root:not([data-theme="light"]) .hero-banner h1 { color: #F4F4F1; text-shadow: 0 2px 18px rgba(10,10,11,.3); }
+  :root:not([data-theme="light"]) .hero-banner .hero-copy p { color: rgba(244,244,241,.82); }
+  :root:not([data-theme="light"]) .hero-banner .text-link { color: #F4F4F1; }
+  :root:not([data-theme="light"]) .hero-banner .button-link { border-color: #F4F4F1; color: #F4F4F1; }
+  :root:not([data-theme="light"]) .hero-banner .button-link:hover { background: #F4F4F1; color: var(--ink); }
+}
+:root[data-theme="dark"] .hero-banner::before {
+  background: linear-gradient(to bottom, rgba(10,10,11,0) 0%, rgba(10,10,11,.35) 45%, rgba(10,10,11,.88) 78%, var(--bg) 100%);
+}
+:root[data-theme="dark"] .hero-banner .eyebrow,
+:root[data-theme="dark"] .hero-banner h1 { color: #F4F4F1; text-shadow: 0 2px 18px rgba(10,10,11,.3); }
+:root[data-theme="dark"] .hero-banner .hero-copy p { color: rgba(244,244,241,.82); }
+:root[data-theme="dark"] .hero-banner .text-link { color: #F4F4F1; }
+:root[data-theme="dark"] .hero-banner .button-link { border-color: #F4F4F1; color: #F4F4F1; }
+:root[data-theme="dark"] .hero-banner .button-link:hover { background: #F4F4F1; color: var(--ink); }
+.hero-banner-content { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-mark video { display: none; }
-  .hero-mark { background: url('axis-moss-poster.png') center/contain no-repeat; aspect-ratio: 1320/652; width: min(100%, 560px); }
+  .hero-banner-video { display: none; }
+  .hero-banner { background: url('axis-moss-poster.png') center 20%/cover no-repeat; }
+  .hero-banner::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, transparent 45%, var(--bg) 92%);
+  }
 }
 .hero--compact { padding-block: clamp(88px, 12vw, 150px) clamp(56px, 8vw, 100px); }
 .hero--compact h1 { max-width: 15ch; font-size: clamp(2.8rem, 6.5vw, 5.3rem); }
