@@ -180,6 +180,12 @@ strong { color: var(--ink); font-weight: 650; }
 .hero--stack { min-height: min(82vh, 840px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .hero--stack h1 { max-width: 13ch; }
 .hero--stack .hero-copy { margin-top: 30px; }
+.hero-mark { width: min(100%, 560px); margin-top: clamp(28px, 5vw, 44px); }
+.hero-mark video { width: 100%; height: auto; display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark video { display: none; }
+  .hero-mark { background: url('axis-moss-poster.png') center/contain no-repeat; aspect-ratio: 1320/652; width: min(100%, 560px); }
+}
 .hero--compact { padding-block: clamp(88px, 12vw, 150px) clamp(56px, 8vw, 100px); }
 .hero--compact h1 { max-width: 15ch; font-size: clamp(2.8rem, 6.5vw, 5.3rem); }
 .hero-meta { margin-top: 26px; color: var(--muted); font-size: .9rem; }
