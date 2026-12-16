@@ -32,8 +32,8 @@
 <main id="main">
   <section class="hero hero--compact wrap">
     <h1>Tus datos son tuyos. No nuestros.</h1>
-    <p class="hero-meta">Borrador de información · Última revisión: 15 de diciembre de 2026</p>
-    <p class="draft-notice">Esta página todavía no es el aviso legal definitivo. Antes de publicarla debemos verificar el flujo de datos real, identificar legalmente al responsable del tratamiento, documentar las bases jurídicas, los plazos, los destinatarios y el canal efectivo para ejercer derechos.</p>
+    <p class="hero-meta">Borrador de información · Última revisión: 16 de diciembre de 2026</p>
+    <p class="draft-notice">Esta página todavía no es el aviso legal definitivo, aunque ya recoge datos confirmados sobre cómo funciona AXIS hoy. Antes de publicar la versión final, faltan por documentar las bases jurídicas formales, los plazos exactos de conservación y el canal habilitado para ejercer derechos.</p>
   </section>
 
   <section class="section wrap" data-reveal>
@@ -42,12 +42,12 @@
       <p>La información siguiente distingue el funcionamiento declarado del servicio de los detalles técnicos y legales que aún requieren comprobación.</p>
     </div>
     <dl class="data-list">
-      <div class="data-row"><dt>Conversaciones</dt><dd>El historial asociado a una cuenta puede conservarse para mantenerlo disponible entre sesiones. AXIS declara que esos registros se cifran. El método concreto, la gestión de claves, las copias de seguridad y los registros derivados deben documentarse técnicamente.</dd></div>
-      <div class="data-row"><dt>Cuenta de usuario</dt><dd>AXIS gestiona cuentas para dar acceso al servicio. Los campos exactos, los sistemas en los que se almacenan y sus plazos de conservación deben quedar descritos en el inventario de datos.</dd></div>
-      <div class="data-row"><dt>Archivos</dt><dd>El sistema permite trabajar con archivos que sube el usuario. Deben confirmarse los tipos de archivo, los sistemas de almacenamiento y procesamiento, los plazos y el borrado de copias temporales.</dd></div>
-      <div class="data-row"><dt>Modo incógnito</dt><dd>Está diseñado para que el contenido de la sesión no se conserve en nuestros servidores al salir. Esta afirmación debe validarse también frente a registros técnicos, copias temporales y solicitudes procesadas por proveedores externos.</dd></div>
+      <div class="data-row"><dt>Conversaciones</dt><dd>El historial asociado a una cuenta se almacena en nuestro propio servidor (VPS), sin depender de bases de datos de terceros. La gestión de claves, las copias de seguridad y los registros derivados siguen pendientes de documentación técnica detallada.</dd></div>
+      <div class="data-row"><dt>Cuenta de usuario</dt><dd>AXIS gestiona cuentas para dar acceso al servicio, almacenadas también en nuestro propio VPS. Los campos exactos y sus plazos de conservación deben quedar descritos en el inventario de datos.</dd></div>
+      <div class="data-row"><dt>Archivos</dt><dd>El sistema permite trabajar con archivos que sube el usuario. Deben confirmarse los tipos de archivo admitidos, los plazos y el borrado de copias temporales.</dd></div>
+      <div class="data-row"><dt>Modo incógnito</dt><dd>Está diseñado para que el contenido de la sesión no se conserve en nuestros servidores al salir. Esta afirmación debe validarse también frente a registros técnicos y copias temporales.</dd></div>
       <div class="data-row"><dt>Registros técnicos</dt><dd>El detalle de los registros de seguridad, diagnóstico, uso, errores y prevención de abuso, así como sus plazos, sigue pendiente de inventario.</dd></div>
-      <div class="data-row"><dt>Proveedores de IA</dt><dd>Algunas solicitudes pueden enviarse a proveedores externos de inferencia para generar respuestas. El contenido transmitido y los proveedores efectivamente activos deben cotejarse con la configuración de producción.</dd></div>
+      <div class="data-row"><dt>Proveedor de IA</dt><dd>AXIS utiliza un único proveedor externo de inferencia: NVIDIA NIM, con el modelo Nemotron Lightning. No existe selección de modelo por parte del usuario ni se utilizan otros proveedores en producción.</dd></div>
     </dl>
   </section>
 
@@ -60,6 +60,8 @@
         <li>Ningún miembro humano del equipo está autorizado a acceder al contenido privado de las conversaciones.</li>
         <li>No comercializamos datos personales con terceros.</li>
         <li>Las sesiones en modo incógnito están diseñadas para no conservar su contenido al salir.</li>
+        <li>Todo el almacenamiento de conversaciones y cuentas ocurre en nuestro propio servidor, sin depender de bases de datos de terceros.</li>
+        <li>Un único proveedor de inferencia procesa las respuestas (NVIDIA NIM, modelo Nemotron Lightning), sin que el usuario pueda cambiarlo.</li>
       </ul>
     </div>
     <p class="contact-pending">Estos son compromisos de AXIS. La verificación de permisos, controles de acceso, claves, registros y eliminación debe respaldarlos antes de convertirlos en garantías técnicas públicas.</p>
@@ -74,13 +76,13 @@
       <div>
         <p class="lead">Preferimos ser precisos antes que prometer algo que no podamos demostrar. Estos puntos deben cerrarse antes de publicar el aviso definitivo:</p>
         <ol class="pending-list">
-          <li><span><strong>Responsable del tratamiento.</strong> Razón social o identidad legal, dirección y datos de contacto del responsable, además de confirmar si existe un delegado de protección de datos.</span></li>
+          <li><span><strong>Entidad legal.</strong> Actualmente el responsable del tratamiento es el fundador, como persona física. Falta determinar si, y cuándo, esta responsabilidad pasará a una entidad legal constituida.</span></li>
           <li><span><strong>Finalidades y bases jurídicas.</strong> Qué se hace con cada categoría de datos y bajo qué base legal se realiza.</span></li>
-          <li><span><strong>Conservación.</strong> Plazos para conversaciones, cuenta, archivos, registros técnicos, copias de seguridad y solicitudes a proveedores.</span></li>
-          <li><span><strong>Destinatarios y transferencias.</strong> Proveedores activos, ubicación de tratamiento, subencargados y garantías aplicables cuando los datos salen del Espacio Económico Europeo.</span></li>
+          <li><span><strong>Conservación.</strong> Plazos exactos para conversaciones, cuenta, archivos, registros técnicos y copias de seguridad.</span></li>
+          <li><span><strong>Transferencias internacionales.</strong> Confirmar dónde procesa exactamente las solicitudes NVIDIA NIM y qué garantías aplican si los datos salen del Espacio Económico Europeo.</span></li>
           <li><span><strong>Derechos y canal de solicitud.</strong> Cómo acceder, rectificar, suprimir, oponerse, limitar el tratamiento, portar datos y presentar una reclamación ante la autoridad de control.</span></li>
-          <li><span><strong>Controles técnicos.</strong> Cifrado en tránsito y en reposo, gestión de claves, permisos, separación de entornos, registros de acceso y borrado en cascada.</span></li>
-          <li><span><strong>Modo incógnito.</strong> Comprobar que la sesión no deja contenido persistente en historial, cachés, logs, backups o proveedores.</span></li>
+          <li><span><strong>Controles técnicos.</strong> Cifrado en tránsito y en reposo, gestión de claves, permisos, registros de acceso y borrado en cascada en el VPS propio.</span></li>
+          <li><span><strong>Modo incógnito.</strong> Comprobar que la sesión no deja contenido persistente en historial, cachés, logs o backups del VPS.</span></li>
         </ol>
       </div>
     </div>
@@ -88,14 +90,13 @@
 
   <section class="section wrap" data-reveal>
     <div class="section-heading">
-      <h2>Proveedores externos de inferencia.</h2>
-      <p>Parte del procesamiento de AXIS ocurre a través de proveedores de inteligencia artificial externos. Cada proveedor opera bajo sus propias condiciones de tratamiento y retención.</p>
+      <h2>Proveedor externo de inferencia.</h2>
+      <p>AXIS utiliza un único proveedor de inteligencia artificial externo para generar sus respuestas.</p>
     </div>
     <div class="provider-grid">
-      <article class="provider-item"><h3>NVIDIA NIM</h3><p>Proveedor de inferencia mencionado en la configuración del proyecto. Debe confirmarse qué endpoints y modalidades están activos en producción, qué datos reciben y bajo qué condiciones.</p></article>
-      <article class="provider-item"><h3>Groq</h3><p>Proveedor de inferencia mencionado en la configuración del proyecto. Debe verificarse si sigue habilitado, en qué rutas se utiliza y qué condiciones de tratamiento le aplican.</p></article>
+      <article class="provider-item"><h3>NVIDIA NIM — Nemotron Lightning</h3><p>Único proveedor y único modelo activos en producción. El usuario no puede seleccionar ni cambiar de modelo: todas las conversaciones se procesan a través de este mismo motor.</p></article>
     </div>
-    <p class="contact-pending">La lista final de proveedores no debe publicarse hasta cotejarla con la configuración real del servicio y revisar los términos aplicables de cada uno.</p>
+    <p class="contact-pending">Pendiente de confirmar la ubicación exacta de procesamiento de NVIDIA NIM y las garantías aplicables bajo normativa de transferencia internacional de datos.</p>
   </section>
 
   <section class="section wrap" data-reveal>
