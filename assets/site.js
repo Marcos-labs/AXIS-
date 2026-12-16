@@ -88,30 +88,47 @@
     }
   }
 })();
-/* Video playback is continuous and never tied to page scrolling or visibility. */
+/* Video loops: play while visible, pause off-screen, and respect reduced-motion preferences. */
 (() => {
   const videos = document.querySelectorAll('.hero-banner-video, .axis-everywhere-video');
   if (!videos.length) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  videos.forEach((video) => {
+  const visibility = new Map();
+  const syncVideo = (video) => {
     video.loop = true;
     video.muted = true;
     video.playsInline = true;
-  });
-
-  const syncMotionPreference = () => {
-    videos.forEach((video) => {
-      if (reduceMotion.matches) {
-        video.pause();
-      } else {
-        const playback = video.play();
-        if (playback && typeof playback.catch === 'function') playback.catch(() => {});
-      }
-    });
+    if (reduceMotion.matches || visibility.get(video) === false) {
+      video.pause();
+      return;
+    }
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
   };
 
-  syncMotionPreference();
-  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncMotionPreference);
-  else reduceMotion.addListener(syncMotionPreference);
+  videos.forEach((video) => {
+    visibility.set(video, false);
+    video.loop = true;
+    video.muted = true;
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        visibility.set(entry.target, entry.isIntersecting && entry.intersectionRatio >= 0.12);
+        syncVideo(entry.target);
+      });
+    }, { threshold: [0, 0.12, 0.5], rootMargin: '80px 0px' });
+    videos.forEach((video) => observer.observe(video));
+  } else {
+    videos.forEach((video) => {
+      visibility.set(video, true);
+      syncVideo(video);
+    });
+  }
+
+  const onMotionChange = () => videos.forEach(syncVideo);
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onMotionChange);
+  else reduceMotion.addListener(onMotionChange);
 })();
