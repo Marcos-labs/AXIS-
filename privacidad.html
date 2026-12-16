@@ -38,10 +38,10 @@
   <section class="section wrap" data-reveal>
     <div class="section-heading">
       <h2>Almacenamiento y conversaciones.</h2>
-      <p>AXIS utiliza LibreChat como base de su plataforma y mantiene su propia instancia y base de datos en infraestructura administrada por el proyecto.</p>
+      <p>AXIS gestiona las cuentas, conversaciones y archivos de sus usuarios en infraestructura administrada por The AXIS Labs. La información de la plataforma se almacena en los servicios propios que sostienen AXIS.</p>
     </div>
     <dl class="data-list">
-      <div class="data-row"><dt>Cuentas e historial</dt><dd>LibreChat utiliza MongoDB para gestionar las cuentas, conversaciones, mensajes y metadatos asociados. En AXIS, la base de datos se aloja en el VPS propio del proyecto.</dd></div>
+      <div class="data-row"><dt>Cuentas e historial</dt><dd>AXIS utiliza una base de datos MongoDB alojada en el VPS del proyecto para gestionar las cuentas, conversaciones, mensajes y metadatos asociados.</dd></div>
       <div class="data-row"><dt>Archivos</dt><dd>Los archivos adjuntos y los documentos se guardan mediante el almacenamiento de la propia instalación de AXIS, bajo infraestructura administrada por The AXIS Labs dentro del Espacio Económico Europeo.</dd></div>
       <div class="data-row"><dt>Proveedor de inferencia</dt><dd>AXIS utiliza una instancia propia de NVIDIA NIM, ejecutada en infraestructura administrada por el proyecto dentro del Espacio Económico Europeo, para servir un modelo de la familia Nemotron Lightning.</dd></div>
       <div class="data-row"><dt>Responsable</dt><dd>El responsable del tratamiento es el fundador de AXIS como persona física, según la información de titularidad publicada por The AXIS Labs.</dd></div>
@@ -54,29 +54,26 @@
       <p>Es importante distinguir entre proteger secretos de conexión, proteger las comunicaciones y cifrar el contenido almacenado.</p>
     </div>
     <dl class="data-list">
-      <div class="data-row"><dt>Credenciales</dt><dd>LibreChat cifra las credenciales compatibles que almacena en la base de datos usando <code>CREDS_KEY</code> y <code>CREDS_IV</code>. La documentación especifica una clave de 32 bytes y un vector de inicialización de 16 bytes. Estos valores deben ser únicos, persistentes y mantenerse en secreto.</dd></div>
-      <div class="data-row"><dt>Tokens de renovación</dt><dd>LibreChat almacena en la base de datos el hash del token de renovación, en lugar del token en texto legible. El token se entrega al navegador mediante una cookie HttpOnly.</dd></div>
-      <div class="data-row"><dt>Sesiones</dt><dd>LibreChat utiliza tokens de acceso y renovación para gestionar las sesiones. Los secretos <code>JWT_SECRET</code> y <code>JWT_REFRESH_SECRET</code> deben ser únicos, persistentes y mantenerse protegidos; el token de renovación se almacena como hash y se entrega mediante una cookie HttpOnly.</dd></div>
-      <div class="data-row"><dt>Comunicaciones</dt><dd>La web de AXIS utiliza HTTPS. NIM admite TLS y TLS mutuo en su proxy de entrada; NVIDIA documenta que <code>NIM_SSL_MODE</code> está desactivado por defecto. Por ello, su API debe permanecer en una red privada o protegerse mediante TLS cuando el tráfico atraviese una red no confiable.</dd></div>
-      <div class="data-row"><dt>Base de datos almacenada</dt><dd>El cifrado de toda la base de datos cuando está almacenada depende de la configuración de MongoDB y del almacenamiento del servidor. El cifrado de credenciales de LibreChat no debe interpretarse como cifrado automático de cada mensaje o de todo el volumen.</dd></div>
+      <div class="data-row"><dt>Credenciales</dt><dd>AXIS cifra las credenciales compatibles de los servicios conectados antes de guardarlas en la base de datos. Las claves de cifrado se mantienen en la infraestructura del proyecto y no se muestran en las conversaciones ni en el área de usuario.</dd></div>
+      <div class="data-row"><dt>Tokens de renovación</dt><dd>AXIS almacena el hash del token de renovación en lugar del token en texto legible. La cookie de renovación se configura como <code>HttpOnly</code>, por lo que los scripts de la página no pueden leerla directamente.</dd></div>
+      <div class="data-row"><dt>Sesiones</dt><dd>AXIS utiliza tokens de acceso y renovación para gestionar las sesiones. Las claves privadas que firman estos tokens permanecen en el servidor y se mantienen separadas del contenido visible para los usuarios.</dd></div>
+      <div class="data-row"><dt>Comunicaciones</dt><dd>El acceso a AXIS desde el navegador se realiza mediante HTTPS. Las solicitudes de inferencia se procesan en la instancia de NVIDIA NIM desplegada por The AXIS Labs dentro de la infraestructura del proyecto.</dd></div>
+      <div class="data-row"><dt>Datos almacenados</dt><dd>El contenido de las conversaciones se conserva en la base de datos de AXIS dentro de la infraestructura del proyecto. El cifrado específico de credenciales protege esos secretos; el control de acceso a la base de datos y la protección del servidor se gestionan por separado.</dd></div>
     </dl>
-    <p class="librechat-disclosure">Fuentes técnicas: <a href="https://www.librechat.ai/docs/configuration/dotenv" target="_blank" rel="noopener noreferrer">credenciales y variables de entorno de LibreChat</a>, <a href="https://www.librechat.ai/docs/configuration/authentication" target="_blank" rel="noopener noreferrer">autenticación</a> y <a href="https://docs.nvidia.com/nim/large-language-models/reference/environment-variables" target="_blank" rel="noopener noreferrer">TLS en NVIDIA NIM</a>.</p>
   </section>
 
   <section class="section wrap" data-reveal>
     <div class="section-heading">
       <h2>Modo incógnito: chat temporal.</h2>
-      <p>El modo temporal de LibreChat ofrece privacidad frente al historial visible, pero no equivale a una eliminación inmediata al cerrar el navegador.</p>
+      <p>El modo incógnito de AXIS mantiene la conversación fuera del historial visible y de las búsquedas. Es un chat temporal, no un borrado instantáneo al cerrar la pestaña.</p>
     </div>
     <dl class="data-list">
       <div class="data-row"><dt>Fuera del historial</dt><dd>Las conversaciones temporales no aparecen en la barra lateral ni en los resultados de búsqueda y no reciben un título automático.</dd></div>
-      <div class="data-row"><dt>Retención</dt><dd>LibreChat establece 720 horas (30 días) como plazo predeterminado. La persona administradora puede configurar otro plazo entre 1 hora y 1 año.</dd></div>
-      <div class="data-row"><dt>Al cerrar la pestaña</dt><dd>Cerrar el navegador o la pestaña no elimina la conversación. Los datos permanecen en el servidor hasta que llega la fecha de expiración.</dd></div>
-      <div class="data-row"><dt>Eliminación automática</dt><dd>LibreChat utiliza fechas de expiración e índices TTL de MongoDB para eliminar conversaciones y mensajes. Los archivos asociados se eliminan mediante una tarea periódica de limpieza.</dd></div>
+      <div class="data-row"><dt>Retención</dt><dd>AXIS conserva cada conversación temporal durante el plazo de retención establecido en la configuración activa del servicio. Al cumplirse ese plazo, comienza su eliminación automática.</dd></div>
+      <div class="data-row"><dt>Al cerrar la pestaña</dt><dd>Cerrar el navegador o la pestaña no modifica el plazo de retención ni elimina inmediatamente la conversación del servidor.</dd></div>
+      <div class="data-row"><dt>Eliminación automática</dt><dd>Al cumplirse el plazo de conservación, AXIS elimina las conversaciones y mensajes temporales mediante el mecanismo de expiración de la base de datos. Los archivos asociados se retiran mediante tareas periódicas de limpieza.</dd></div>
       <div class="data-row"><dt>Memorias guardadas</dt><dd>Las memorias que una persona guarde durante un chat temporal son independientes de la conversación y no se eliminan automáticamente cuando vence el chat.</dd></div>
     </dl>
-    <p class="librechat-disclosure">La política global <code>retentionMode: ephemeral</code> permite que todas las conversaciones sean temporales. El plazo aplicado en AXIS corresponde al valor configurado en su instancia.</p>
-    <p class="librechat-disclosure">Documentación oficial: <a href="https://www.librechat.ai/docs/features/temporary_chat" target="_blank" rel="noopener noreferrer">chat temporal</a> y <a href="https://www.librechat.ai/docs/configuration/data_retention" target="_blank" rel="noopener noreferrer">retención y eliminación automática</a>.</p>
   </section>
 
   <section class="section wrap" data-reveal>
@@ -92,7 +89,7 @@
       <div class="data-row"><dt>Conexión con NIM</dt><dd>NIM admite TLS y TLS mutuo en su proxy de entrada. La opción <code>NIM_SSL_MODE</code> tiene <code>DISABLED</code> como valor predeterminado; por eso, su API debe limitarse a una red privada o protegerse con TLS si el tráfico atraviesa una red no confiable.</dd></div>
       <div class="data-row"><dt>Herramientas externas</dt><dd>Cuando una persona utiliza una herramienta o integración que conecta con un servicio externo, los datos necesarios para esa acción se envían al servicio correspondiente. El tratamiento de esa solicitud depende del proveedor de la herramienta activada.</dd></div>
     </dl>
-    <p class="librechat-disclosure">Documentación oficial: <a href="https://docs.nvidia.com/nim/large-language-models/reference/architecture" target="_blank" rel="noopener noreferrer">arquitectura de NVIDIA NIM</a>, <a href="https://docs.nvidia.com/nim/large-language-models/reference/environment-variables" target="_blank" rel="noopener noreferrer">captura de payloads y configuración TLS</a> y <a href="https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard" target="_blank" rel="noopener noreferrer">ficha de Nemotron Lightning</a>.</p>
+    <p class="technical-note">Documentación oficial: <a href="https://docs.nvidia.com/nim/large-language-models/reference/architecture" target="_blank" rel="noopener noreferrer">arquitectura de NVIDIA NIM</a>, <a href="https://docs.nvidia.com/nim/large-language-models/reference/environment-variables" target="_blank" rel="noopener noreferrer">captura de payloads y configuración TLS</a> y <a href="https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard" target="_blank" rel="noopener noreferrer">ficha de Nemotron Lightning</a>.</p>
   </section>
 
   <section class="section wrap" data-reveal>

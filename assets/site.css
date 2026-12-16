@@ -306,20 +306,15 @@ strong { color: var(--ink); font-weight: 650; }
 .home-contact { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 8vw, 100px); align-items: start; }
 .home-contact p { max-width: 54ch; color: var(--muted); line-height: 1.8; }
 
-/* AXIS Everywhere: scroll-linked video with a responsive, softly feathered frame. */
+/* AXIS Everywhere: static in the document flow; video playback is independent of scrolling. */
 .axis-everywhere-section {
   position: relative;
-  min-height: 190svh;
-  padding-block: 0;
+  padding-block: clamp(72px, 10vw, 128px);
 }
 .axis-everywhere-stage {
-  position: sticky;
-  top: 8svh;
-  min-height: 84svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: clamp(32px, 6vh, 72px);
 }
 .axis-everywhere-section .section-heading { margin-bottom: clamp(20px, 3vw, 36px); }
 .axis-everywhere-media { width: 100%; max-width: 1080px; margin: 0 auto; }
@@ -333,22 +328,15 @@ strong { color: var(--ink); font-weight: 650; }
   border-radius: 12px;
   -webkit-mask-image: radial-gradient(ellipse 99% 98% at 50% 50%, #000 72%, rgba(0,0,0,.94) 84%, transparent 100%);
   mask-image: radial-gradient(ellipse 99% 98% at 50% 50%, #000 72%, rgba(0,0,0,.94) 84%, transparent 100%);
-  pointer-events: none;
 }
 .axis-everywhere-caption { margin-top: 12px; color: var(--muted); font-size: .84rem; text-align: center; }
 @media (max-width: 700px) {
-  .axis-everywhere-section { min-height: 165svh; }
-  .axis-everywhere-stage { top: 7svh; min-height: 82svh; padding-block: 24px; }
+  .axis-everywhere-section { padding-block: 64px; }
   .axis-everywhere-video {
     border-radius: 8px;
     -webkit-mask-image: radial-gradient(ellipse 100% 99% at 50% 50%, #000 80%, rgba(0,0,0,.94) 91%, transparent 100%);
     mask-image: radial-gradient(ellipse 100% 99% at 50% 50%, #000 80%, rgba(0,0,0,.94) 91%, transparent 100%);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .axis-everywhere-section { min-height: auto; }
-  .axis-everywhere-stage { position: relative; top: auto; min-height: 0; }
-  .axis-everywhere-video { pointer-events: auto; }
 }
 
 /* About */
@@ -398,7 +386,7 @@ strong { color: var(--ink); font-weight: 650; }
 .models-fact + .models-fact { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
 .models-fact strong { display: block; margin-bottom: 6px; }
 .models-fact p { color: var(--muted); font-size: .95rem; line-height: 1.75; }
-.librechat-disclosure { max-width: 76ch; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.75; }
+.technical-note { max-width: 76ch; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.75; }
 .building-list { max-width: 850px; padding: 0; margin: 46px 0 0; list-style: none; }
 .building-list li { display: grid; grid-template-columns: minmax(190px, .45fr) minmax(0, 1fr); gap: 24px; padding-block: 22px; border-top: 1px solid var(--line); }
 .building-list li:last-child { border-bottom: 1px solid var(--line); }
