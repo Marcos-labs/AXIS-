@@ -88,7 +88,8 @@ strong { color: var(--ink); font-weight: 650; }
 .narrow { max-width: var(--measure); }
 .muted { color: var(--muted); }
 .accent { color: var(--accent); }
-.eyebrow { color: var(--accent); font-size: .82rem; font-weight: 650; letter-spacing: .045em; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9rem; font-weight: 500; font-style: italic; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); flex: none; }
 
 /* Shared navigation: deliberately quiet; no decorative blur or floating cards. */
 .site-header {
@@ -258,7 +259,9 @@ strong { color: var(--ink); font-weight: 650; }
   transition: color .18s ease, background .18s ease, border-color .18s ease;
 }
 .button-link:hover { color: var(--bg); background: var(--ink); border-color: var(--ink); }
-.text-link { display: inline-flex; gap: 8px; align-items: center; font-size: .95rem; font-weight: 600; text-decoration: none; }
+.text-link { display: inline-flex; gap: 8px; align-items: center; font-size: .95rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: text-decoration-color .18s ease; }
+.text-link:hover { text-decoration-color: currentColor; }
+.text-link .arrow-glyph { display: none; }
 
 /* Editorial section rhythm. Spacing and composition do the work, not cards. */
 .section { padding-block: clamp(76px, 10vw, 132px); border-top: 1px solid var(--line); }
@@ -337,8 +340,7 @@ strong { color: var(--ink); font-weight: 650; }
 
 /* Technology */
 .architecture-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 5vw, 62px); }
-.architecture-item { min-width: 0; }
-.architecture-item .index { display: block; margin-bottom: 18px; color: var(--accent); font-size: .84rem; font-weight: 650; }
+.architecture-item { min-width: 0; padding-top: 20px; border-top: 1px solid var(--line); }
 .architecture-item h3 { margin-bottom: 12px; }
 .architecture-item p { color: var(--muted); font-size: .96rem; line-height: 1.8; }
 .foundation { padding-block: clamp(112px, 16vw, 196px); border-top: 1px solid var(--line); text-align: center; }
