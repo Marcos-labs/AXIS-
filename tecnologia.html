@@ -77,12 +77,60 @@
     <p class="librechat-disclosure">Documentación oficial: <a href="https://www.librechat.ai/docs/features" target="_blank" rel="noopener noreferrer">funciones de LibreChat</a>, <a href="https://www.librechat.ai/docs/local/docker" target="_blank" rel="noopener noreferrer">despliegue Docker y servicios incluidos</a> y <a href="https://github.com/danny-avila/LibreChat/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">licencia MIT</a>.</p>
   </section>
 
-  <section class="section wrap" data-reveal>
+  <section class="section wrap" data-reveal aria-labelledby="seguridad-librechat-title">
     <div class="section-heading">
-      <h2>Agentes configurables.</h2>
-      <p>LibreChat documenta agentes reutilizables que pueden configurarse con instrucciones, archivos y herramientas. La plataforma también permite integrar herramientas externas mediante MCP y Actions.</p>
-      <p>Consulta la <a href="https://www.librechat.ai/docs/features/agents" target="_blank" rel="noopener noreferrer">documentación oficial de agentes</a> y la <a href="https://www.librechat.ai/docs/features/mcp" target="_blank" rel="noopener noreferrer">documentación de MCP</a>.</p>
+      <p class="eyebrow">Datos y seguridad</p>
+      <h2 id="seguridad-librechat-title">Qué hace LibreChat con las cuentas y las conversaciones.</h2>
+      <p>LibreChat es la capa de aplicación. Gestiona la interfaz, las sesiones y el historial; la base de datos y el almacenamiento de archivos los determina el despliegue.</p>
     </div>
+    <div class="architecture-grid">
+      <article class="architecture-item">
+        <h3>Conversaciones y MongoDB</h3>
+        <p>LibreChat utiliza MongoDB para guardar cuentas, conversaciones, mensajes y sus metadatos. Los archivos adjuntos se guardan en el sistema de almacenamiento configurado: puede ser almacenamiento local o un servicio de objetos compatible.</p>
+      </article>
+      <article class="architecture-item">
+        <h3>Cifrado de credenciales</h3>
+        <p>LibreChat cifra las credenciales compatibles que guarda en la base de datos mediante <code>CREDS_KEY</code> y <code>CREDS_IV</code>. La documentación especifica una clave de 32 bytes y un IV de 16 bytes. Este mecanismo protege esas credenciales; no equivale por sí solo a cifrar toda la base de datos ni el contenido de cada conversación.</p>
+      </article>
+      <article class="architecture-item">
+        <h3>Tokens de sesión</h3>
+        <p>LibreChat utiliza tokens de acceso y renovación para las sesiones. La documentación describe el almacenamiento del hash del token de renovación en la base de datos y su entrega mediante una cookie HttpOnly. Los secretos <code>JWT_SECRET</code> y <code>JWT_REFRESH_SECRET</code> deben ser únicos, persistentes y estar protegidos.</p>
+      </article>
+    </div>
+    <p class="librechat-disclosure">El cifrado de la base de datos completa cuando está almacenada depende del motor de base de datos, del sistema de archivos y de la infraestructura donde se ejecutan. No debe confundirse con el cifrado específico de credenciales que ofrece LibreChat.</p>
+    <p class="librechat-disclosure">Documentación: <a href="https://www.librechat.ai/docs/configuration/dotenv" target="_blank" rel="noopener noreferrer">credenciales y variables de entorno</a>, <a href="https://www.librechat.ai/docs/configuration/authentication" target="_blank" rel="noopener noreferrer">autenticación y sesiones</a> y <a href="https://www.librechat.ai/docs/user_guides/mongodb" target="_blank" rel="noopener noreferrer">MongoDB en LibreChat</a>.</p>
+  </section>
+
+  <section class="section wrap" data-reveal aria-labelledby="chat-temporal-title">
+    <div class="section-heading">
+      <p class="eyebrow">Privacidad de conversaciones</p>
+      <h2 id="chat-temporal-title">Cómo funciona el chat temporal.</h2>
+      <p>El modo temporal de LibreChat está diseñado para mantener una conversación fuera del historial visible y de las búsquedas. No significa que los datos desaparezcan del servidor al cerrar la pestaña.</p>
+    </div>
+    <div class="architecture-grid">
+      <article class="architecture-item"><h3>Fuera del historial</h3><p>Los chats temporales no aparecen en la barra lateral ni en los resultados de búsqueda, y no reciben un título generado automáticamente.</p></article>
+      <article class="architecture-item"><h3>Retención y eliminación</h3><p>El plazo predeterminado documentado es de 720 horas (30 días), configurable por la persona administradora. El registro permanece en el servidor hasta que vence ese plazo; cerrar la pestaña no lo elimina.</p></article>
+      <article class="architecture-item"><h3>Borrado automático</h3><p>LibreChat marca conversaciones y mensajes con una fecha de expiración y los elimina mediante índices TTL de MongoDB. Los archivos asociados se retiran mediante una tarea periódica de limpieza.</p></article>
+    </div>
+    <p class="librechat-disclosure">El parámetro <code>retentionMode: ephemeral</code> permite forzar que todas las conversaciones sean temporales. El plazo real de AXIS es el que esté definido en su configuración activa.</p>
+    <p class="librechat-disclosure">Documentación: <a href="https://www.librechat.ai/docs/features/temporary_chat" target="_blank" rel="noopener noreferrer">chat temporal</a> y <a href="https://www.librechat.ai/docs/configuration/data_retention" target="_blank" rel="noopener noreferrer">política de retención</a>.</p>
+  </section>
+
+  <section class="section wrap" data-reveal aria-labelledby="nim-title">
+    <div class="section-heading">
+      <p class="eyebrow">Motor de inferencia</p>
+      <h2 id="nim-title">NVIDIA NIM y Nemotron.</h2>
+      <p>NVIDIA NIM es la capa de ejecución que sirve modelos mediante microservicios de inferencia y una API compatible con OpenAI. Nemotron es la familia de modelos; NIM es el software que los ejecuta.</p>
+    </div>
+    <div class="architecture-grid">
+      <article class="architecture-item"><h3>Instancia propia en el EEE</h3><p>AXIS ejecuta su propia instancia de NVIDIA NIM en infraestructura administrada por The AXIS Labs dentro del Espacio Económico Europeo. Las solicitudes de conversación se envían a esa instancia para ejecutar la inferencia. AXIS no utiliza el endpoint alojado del NVIDIA API Catalog para procesar las conversaciones.</p></article>
+      <article class="architecture-item"><h3>Inferencia, no entrenamiento</h3><p>NIM sirve el modelo desplegado y calcula respuestas a partir de las solicitudes. La inferencia no actualiza por sí misma los parámetros del modelo ni equivale a entrenarlo o ajustarlo con las conversaciones.</p></article>
+      <article class="architecture-item"><h3>Captura de solicitudes</h3><p>NIM incorpora una función opcional de captura de payloads para diagnóstico. NVIDIA documenta que <code>NIM_CAPTURE_ENABLE</code> está desactivado por defecto; al activarlo, el middleware puede escribir el contenido literal de las solicitudes en archivos JSONL. Esta captura es distinta de la inferencia normal.</p></article>
+      <article class="architecture-item"><h3>Conexiones TLS</h3><p>NIM admite TLS y TLS mutuo en su proxy de entrada mediante <code>NIM_SSL_MODE</code>. NVIDIA documenta que su valor predeterminado es <code>DISABLED</code>; por ello, el acceso a la API de NIM debe permanecer en una red privada o protegerse mediante TLS cuando el tráfico atraviese una red no confiable.</p></article>
+      <article class="architecture-item"><h3>Modelo de lenguaje</h3><p>AXIS utiliza un modelo de la familia NVIDIA Nemotron Lightning. NIM proporciona el servicio de inferencia y el modelo desplegado es el que genera las respuestas.</p></article>
+    </div>
+    <p class="librechat-disclosure">La ubicación indicada corresponde a la instancia propia de NIM utilizada por AXIS. No debe confundirse con NVIDIA API Catalog, que es un servicio alojado y tiene condiciones de uso diferentes.</p>
+    <p class="librechat-disclosure">Documentación oficial: <a href="https://docs.nvidia.com/nim/large-language-models/reference/architecture" target="_blank" rel="noopener noreferrer">arquitectura de NVIDIA NIM</a>, <a href="https://docs.nvidia.com/nim/large-language-models/reference/environment-variables" target="_blank" rel="noopener noreferrer">captura de payloads y configuración TLS</a> y <a href="https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard" target="_blank" rel="noopener noreferrer">ficha de Nemotron Lightning</a>.</p>
   </section>
 
 

@@ -32,91 +32,79 @@
 <main id="main">
   <section class="hero hero--compact wrap">
     <h1>Tus datos son tuyos. No nuestros.</h1>
-    <p class="hero-meta">Información de privacidad · Última revisión: 16 de diciembre de 2026</p>
+    <p class="hero-meta">Privacidad y funcionamiento técnico · Última revisión: 16 de diciembre de 2026</p>
   </section>
 
   <section class="section wrap" data-reveal>
     <div class="section-heading">
-      <h2>Qué datos maneja AXIS.</h2>
-      <p>La información siguiente distingue el funcionamiento declarado del servicio de los detalles técnicos y legales que aún requieren comprobación.</p>
+      <h2>Almacenamiento y conversaciones.</h2>
+      <p>AXIS utiliza LibreChat como base de su plataforma y mantiene su propia instancia y base de datos en infraestructura administrada por el proyecto.</p>
     </div>
     <dl class="data-list">
-      <div class="data-row"><dt>Conversaciones</dt><dd>El historial asociado a una cuenta se almacena en nuestro propio servidor (VPS), sin depender de bases de datos de terceros. La gestión de claves, las copias de seguridad y los registros derivados siguen pendientes de documentación técnica detallada.</dd></div>
-      <div class="data-row"><dt>Cuenta de usuario</dt><dd>AXIS gestiona cuentas para dar acceso al servicio, almacenadas también en nuestro propio VPS. Los campos exactos y sus plazos de conservación deben quedar descritos en el inventario de datos.</dd></div>
-      <div class="data-row"><dt>Archivos</dt><dd>El sistema permite trabajar con archivos que sube el usuario. Deben confirmarse los tipos de archivo admitidos, los plazos y el borrado de copias temporales.</dd></div>
-      <div class="data-row"><dt>Modo incógnito</dt><dd>Está diseñado para que el contenido de la sesión no se conserve en nuestros servidores al salir. Esta afirmación debe validarse también frente a registros técnicos y copias temporales.</dd></div>
-      <div class="data-row"><dt>Registros técnicos</dt><dd>El detalle de los registros de seguridad, diagnóstico, uso, errores y prevención de abuso, así como sus plazos, sigue pendiente de inventario.</dd></div>
-      <div class="data-row"><dt>Proveedor de IA</dt><dd>AXIS utiliza un único proveedor externo de inferencia: NVIDIA NIM, con el modelo Nemotron Lightning. No existe selección de modelo por parte del usuario ni se utilizan otros proveedores en producción.</dd></div>
+      <div class="data-row"><dt>Cuentas e historial</dt><dd>LibreChat utiliza MongoDB para gestionar las cuentas, conversaciones, mensajes y metadatos asociados. En AXIS, la base de datos se aloja en el VPS propio del proyecto.</dd></div>
+      <div class="data-row"><dt>Archivos</dt><dd>Los archivos adjuntos y los documentos se guardan mediante el almacenamiento de la propia instalación de AXIS, bajo infraestructura administrada por The AXIS Labs dentro del Espacio Económico Europeo.</dd></div>
+      <div class="data-row"><dt>Proveedor de inferencia</dt><dd>AXIS utiliza una instancia propia de NVIDIA NIM, ejecutada en infraestructura administrada por el proyecto dentro del Espacio Económico Europeo, para servir un modelo de la familia Nemotron Lightning.</dd></div>
+      <div class="data-row"><dt>Responsable</dt><dd>El responsable del tratamiento es el fundador de AXIS como persona física, según la información de titularidad publicada por The AXIS Labs.</dd></div>
     </dl>
+  </section>
+
+  <section class="section wrap" data-reveal>
+    <div class="section-heading">
+      <h2>Cifrado y protección de credenciales.</h2>
+      <p>Es importante distinguir entre proteger secretos de conexión, proteger las comunicaciones y cifrar el contenido almacenado.</p>
+    </div>
+    <dl class="data-list">
+      <div class="data-row"><dt>Credenciales</dt><dd>LibreChat cifra las credenciales compatibles que almacena en la base de datos usando <code>CREDS_KEY</code> y <code>CREDS_IV</code>. La documentación especifica una clave de 32 bytes y un vector de inicialización de 16 bytes. Estos valores deben ser únicos, persistentes y mantenerse en secreto.</dd></div>
+      <div class="data-row"><dt>Tokens de renovación</dt><dd>LibreChat almacena en la base de datos el hash del token de renovación, en lugar del token en texto legible. El token se entrega al navegador mediante una cookie HttpOnly.</dd></div>
+      <div class="data-row"><dt>Sesiones</dt><dd>LibreChat utiliza tokens de acceso y renovación para gestionar las sesiones. Los secretos <code>JWT_SECRET</code> y <code>JWT_REFRESH_SECRET</code> deben ser únicos, persistentes y mantenerse protegidos; el token de renovación se almacena como hash y se entrega mediante una cookie HttpOnly.</dd></div>
+      <div class="data-row"><dt>Comunicaciones</dt><dd>La web de AXIS utiliza HTTPS. NIM admite TLS y TLS mutuo en su proxy de entrada; NVIDIA documenta que <code>NIM_SSL_MODE</code> está desactivado por defecto. Por ello, su API debe permanecer en una red privada o protegerse mediante TLS cuando el tráfico atraviese una red no confiable.</dd></div>
+      <div class="data-row"><dt>Base de datos almacenada</dt><dd>El cifrado de toda la base de datos cuando está almacenada depende de la configuración de MongoDB y del almacenamiento del servidor. El cifrado de credenciales de LibreChat no debe interpretarse como cifrado automático de cada mensaje o de todo el volumen.</dd></div>
+    </dl>
+    <p class="librechat-disclosure">Fuentes técnicas: <a href="https://www.librechat.ai/docs/configuration/dotenv" target="_blank" rel="noopener noreferrer">credenciales y variables de entorno de LibreChat</a>, <a href="https://www.librechat.ai/docs/configuration/authentication" target="_blank" rel="noopener noreferrer">autenticación</a> y <a href="https://docs.nvidia.com/nim/large-language-models/reference/environment-variables" target="_blank" rel="noopener noreferrer">TLS en NVIDIA NIM</a>.</p>
+  </section>
+
+  <section class="section wrap" data-reveal>
+    <div class="section-heading">
+      <h2>Modo incógnito: chat temporal.</h2>
+      <p>El modo temporal de LibreChat ofrece privacidad frente al historial visible, pero no equivale a una eliminación inmediata al cerrar el navegador.</p>
+    </div>
+    <dl class="data-list">
+      <div class="data-row"><dt>Fuera del historial</dt><dd>Las conversaciones temporales no aparecen en la barra lateral ni en los resultados de búsqueda y no reciben un título automático.</dd></div>
+      <div class="data-row"><dt>Retención</dt><dd>LibreChat establece 720 horas (30 días) como plazo predeterminado. La persona administradora puede configurar otro plazo entre 1 hora y 1 año.</dd></div>
+      <div class="data-row"><dt>Al cerrar la pestaña</dt><dd>Cerrar el navegador o la pestaña no elimina la conversación. Los datos permanecen en el servidor hasta que llega la fecha de expiración.</dd></div>
+      <div class="data-row"><dt>Eliminación automática</dt><dd>LibreChat utiliza fechas de expiración e índices TTL de MongoDB para eliminar conversaciones y mensajes. Los archivos asociados se eliminan mediante una tarea periódica de limpieza.</dd></div>
+      <div class="data-row"><dt>Memorias guardadas</dt><dd>Las memorias que una persona guarde durante un chat temporal son independientes de la conversación y no se eliminan automáticamente cuando vence el chat.</dd></div>
+    </dl>
+    <p class="librechat-disclosure">La política global <code>retentionMode: ephemeral</code> permite que todas las conversaciones sean temporales. El plazo aplicado en AXIS corresponde al valor configurado en su instancia.</p>
+    <p class="librechat-disclosure">Documentación oficial: <a href="https://www.librechat.ai/docs/features/temporary_chat" target="_blank" rel="noopener noreferrer">chat temporal</a> y <a href="https://www.librechat.ai/docs/configuration/data_retention" target="_blank" rel="noopener noreferrer">retención y eliminación automática</a>.</p>
+  </section>
+
+  <section class="section wrap" data-reveal>
+    <div class="section-heading">
+      <h2>NVIDIA NIM y ubicación del procesamiento.</h2>
+      <p>AXIS ejecuta su propia instancia de NVIDIA NIM en infraestructura administrada por The AXIS Labs dentro del Espacio Económico Europeo. Las solicitudes de conversación se procesan en esa instancia; AXIS no utiliza el endpoint alojado del NVIDIA API Catalog para la inferencia de las conversaciones.</p>
+    </div>
+    <dl class="data-list">
+      <div class="data-row"><dt>Ubicación de la inferencia</dt><dd>La inferencia principal de AXIS se ejecuta en la infraestructura propia del proyecto ubicada dentro del Espacio Económico Europeo.</dd></div>
+      <div class="data-row"><dt>Qué hace NIM</dt><dd>NVIDIA NIM sirve el modelo Nemotron desplegado por AXIS y calcula respuestas a partir de cada solicitud. NIM es el software de inferencia; Nemotron es el modelo de lenguaje.</dd></div>
+      <div class="data-row"><dt>Entrenamiento</dt><dd>La ejecución de inferencia no actualiza por sí misma los parámetros del modelo. AXIS no utiliza las conversaciones de sus usuarios para entrenar o ajustar un modelo propio.</dd></div>
+      <div class="data-row"><dt>Captura de solicitudes</dt><dd>NIM incluye una opción de captura literal de solicitudes para diagnóstico. NVIDIA documenta que <code>NIM_CAPTURE_ENABLE</code> está desactivado por defecto; cuando se habilita, puede escribir el contenido de las solicitudes en archivos JSONL.</dd></div>
+      <div class="data-row"><dt>Conexión con NIM</dt><dd>NIM admite TLS y TLS mutuo en su proxy de entrada. La opción <code>NIM_SSL_MODE</code> tiene <code>DISABLED</code> como valor predeterminado; por eso, su API debe limitarse a una red privada o protegerse con TLS si el tráfico atraviesa una red no confiable.</dd></div>
+      <div class="data-row"><dt>Herramientas externas</dt><dd>Cuando una persona utiliza una herramienta o integración que conecta con un servicio externo, los datos necesarios para esa acción se envían al servicio correspondiente. El tratamiento de esa solicitud depende del proveedor de la herramienta activada.</dd></div>
+    </dl>
+    <p class="librechat-disclosure">Documentación oficial: <a href="https://docs.nvidia.com/nim/large-language-models/reference/architecture" target="_blank" rel="noopener noreferrer">arquitectura de NVIDIA NIM</a>, <a href="https://docs.nvidia.com/nim/large-language-models/reference/environment-variables" target="_blank" rel="noopener noreferrer">captura de payloads y configuración TLS</a> y <a href="https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard" target="_blank" rel="noopener noreferrer">ficha de Nemotron Lightning</a>.</p>
   </section>
 
   <section class="section wrap" data-reveal>
     <div class="commit-layout">
-      <h2>Lo que hemos decidido, como política.</h2>
+      <h2>Compromisos de AXIS.</h2>
       <ul class="commit-list">
-        <li>No usamos las conversaciones de los usuarios para entrenar modelos.</li>
-        <li>El usuario puede solicitar la eliminación de sus datos.</li>
-        <li>Ningún miembro humano del equipo está autorizado a acceder al contenido privado de las conversaciones.</li>
-        <li>No comercializamos datos personales con terceros.</li>
-        <li>Las sesiones en modo incógnito están diseñadas para no conservar su contenido al salir.</li>
-        <li>Todo el almacenamiento de conversaciones y cuentas ocurre en nuestro propio servidor, sin depender de bases de datos de terceros.</li>
-        <li>Un único proveedor de inferencia procesa las respuestas (NVIDIA NIM, modelo Nemotron Lightning), sin que el usuario pueda cambiarlo.</li>
+        <li>No comercializamos los datos personales de las personas usuarias.</li>
+        <li>AXIS no entrena un modelo propio con las conversaciones de sus usuarios.</li>
+        <li>El usuario puede solicitar la eliminación de sus datos mediante los canales de contacto del proyecto.</li>
+        <li>El contenido de una conversación solo se envía al sistema de inferencia necesario para generar la respuesta y a las herramientas que el usuario active.</li>
+        <li>La infraestructura propia de AXIS separa el almacenamiento de conversaciones del servicio que ejecuta la inferencia.</li>
       </ul>
-    </div>
-    <p class="contact-pending">Estos son compromisos de AXIS. La verificación de permisos, controles de acceso, claves, registros y eliminación debe respaldarlos antes de convertirlos en garantías técnicas públicas.</p>
-  </section>
-
-  <section class="section wrap" data-reveal>
-    <div class="section-heading">
-      <h2>Lo que ya hemos resuelto.</h2>
-      <p>Antes de prometer algo, preferimos dejar claro qué ya está en marcha de verdad.</p>
-    </div>
-    <dl class="data-list">
-      <div class="data-row"><dt>Responsable identificado</dt><dd>El responsable del tratamiento ya tiene nombre: el fundador de AXIS, como persona física. No es una entidad anónima ni difusa.</dd></div>
-      <div class="data-row"><dt>Almacenamiento propio</dt><dd>Las conversaciones y cuentas ya se almacenan en nuestro propio VPS, no en un servicio de terceros que escapa a nuestro control.</dd></div>
-      <div class="data-row"><dt>Un único proveedor de IA, ya confirmado</dt><dd>Ya sabemos exactamente qué motor procesa las respuestas: NVIDIA NIM, modelo Nemotron Lightning. No hay ambigüedad sobre a quién llegan los mensajes para generar una respuesta.</dd></div>
-    </dl>
-  </section>
-
-  <section class="section wrap" data-reveal>
-    <div class="pending-layout">
-      <div>
-        <p class="eyebrow" style="margin-bottom:18px">Transparencia y verificación</p>
-        <h2>Lo que todavía estamos verificando.</h2>
-      </div>
-      <div>
-        <p class="lead">Preferimos ser precisos antes que prometer algo que no podamos demostrar. Los mostramos de forma explícita para distinguir la información documentada de los detalles que todavía requieren comprobación:</p>
-        <ol class="pending-list">
-          <li><span><strong>Entidad legal.</strong> Actualmente el responsable del tratamiento es el fundador, como persona física. Falta determinar si, y cuándo, esta responsabilidad pasará a una entidad legal constituida.</span></li>
-          <li><span><strong>Finalidades y bases jurídicas.</strong> Qué se hace con cada categoría de datos y bajo qué base legal se realiza.</span></li>
-          <li><span><strong>Conservación.</strong> Plazos exactos para conversaciones, cuenta, archivos, registros técnicos y copias de seguridad.</span></li>
-          <li><span><strong>Transferencias internacionales.</strong> Confirmar dónde procesa exactamente las solicitudes NVIDIA NIM y qué garantías aplican si los datos salen del Espacio Económico Europeo.</span></li>
-          <li><span><strong>Derechos y canal de solicitud.</strong> Cómo acceder, rectificar, suprimir, oponerse, limitar el tratamiento, portar datos y presentar una reclamación ante la autoridad de control.</span></li>
-          <li><span><strong>Controles técnicos.</strong> Cifrado en tránsito y en reposo, gestión de claves, permisos, registros de acceso y borrado en cascada en el VPS propio.</span></li>
-          <li><span><strong>Modo incógnito.</strong> Comprobar que la sesión no deja contenido persistente en historial, cachés, logs o backups del VPS.</span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" data-reveal>
-    <div class="section-heading">
-      <h2>Proveedor externo de inferencia.</h2>
-      <p>AXIS utiliza un único proveedor de inteligencia artificial externo para generar sus respuestas.</p>
-    </div>
-    <div class="provider-grid">
-      <article class="provider-item"><h3>NVIDIA NIM — Nemotron Lightning</h3><p>Único proveedor y único modelo activos en producción. El usuario no puede seleccionar ni cambiar de modelo: todas las conversaciones se procesan a través de este mismo motor.</p></article>
-    </div>
-    <p class="contact-pending">Pendiente de confirmar la ubicación exacta de procesamiento de NVIDIA NIM y las garantías aplicables bajo normativa de transferencia internacional de datos.</p>
-  </section>
-
-  <section class="section wrap" data-reveal>
-    <div class="home-contact">
-      <h2>Solicitudes sobre tus datos.</h2>
-      <div>
-        <p>AXIS reconoce el derecho del usuario a solicitar la eliminación de sus datos. El canal oficial para enviar y gestionar estas solicitudes debe quedar habilitado y probado antes de abrir el servicio al público.</p>
-        <p class="contact-pending">El canal de contacto y el procedimiento de verificación de identidad están pendientes de configuración. No se ha añadido una dirección de correo ficticia.</p>
-      </div>
     </div>
   </section>
 </main>
