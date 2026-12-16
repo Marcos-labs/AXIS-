@@ -306,26 +306,49 @@ strong { color: var(--ink); font-weight: 650; }
 .home-contact { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 8vw, 100px); align-items: start; }
 .home-contact p { max-width: 54ch; color: var(--muted); line-height: 1.8; }
 
-/* AXIS Everywhere: keep the original widescreen artwork and soften its edges into the page. */
-.axis-everywhere-section .section-heading { margin-bottom: clamp(24px, 4vw, 42px); }
+/* AXIS Everywhere: scroll-linked video with a responsive, softly feathered frame. */
+.axis-everywhere-section {
+  position: relative;
+  min-height: 190svh;
+  padding-block: 0;
+}
+.axis-everywhere-stage {
+  position: sticky;
+  top: 8svh;
+  min-height: 84svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(32px, 6vh, 72px);
+}
+.axis-everywhere-section .section-heading { margin-bottom: clamp(20px, 3vw, 36px); }
 .axis-everywhere-media { width: 100%; max-width: 1080px; margin: 0 auto; }
 .axis-everywhere-video {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1920 / 904;
   object-fit: contain;
   background: var(--bg);
   border-radius: 12px;
-  -webkit-mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 68%, rgba(0,0,0,.96) 79%, transparent 100%);
-  mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 68%, rgba(0,0,0,.96) 79%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 99% 98% at 50% 50%, #000 72%, rgba(0,0,0,.94) 84%, transparent 100%);
+  mask-image: radial-gradient(ellipse 99% 98% at 50% 50%, #000 72%, rgba(0,0,0,.94) 84%, transparent 100%);
+  pointer-events: none;
 }
-.axis-everywhere-caption { margin-top: 10px; color: var(--muted); font-size: .84rem; text-align: center; }
+.axis-everywhere-caption { margin-top: 12px; color: var(--muted); font-size: .84rem; text-align: center; }
 @media (max-width: 700px) {
+  .axis-everywhere-section { min-height: 165svh; }
+  .axis-everywhere-stage { top: 7svh; min-height: 82svh; padding-block: 24px; }
   .axis-everywhere-video {
     border-radius: 8px;
-    -webkit-mask-image: radial-gradient(ellipse 99% 97% at 50% 50%, #000 76%, rgba(0,0,0,.96) 88%, transparent 100%);
-    mask-image: radial-gradient(ellipse 99% 97% at 50% 50%, #000 76%, rgba(0,0,0,.96) 88%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 100% 99% at 50% 50%, #000 80%, rgba(0,0,0,.94) 91%, transparent 100%);
+    mask-image: radial-gradient(ellipse 100% 99% at 50% 50%, #000 80%, rgba(0,0,0,.94) 91%, transparent 100%);
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .axis-everywhere-section { min-height: auto; }
+  .axis-everywhere-stage { position: relative; top: auto; min-height: 0; }
+  .axis-everywhere-video { pointer-events: auto; }
 }
 
 /* About */

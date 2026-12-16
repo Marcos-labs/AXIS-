@@ -88,3 +88,58 @@
     }
   }
 })();
+
+
+/* Scroll-linked AXIS Everywhere showcase. Seeking follows scroll in both directions. */
+(() => {
+  const section = document.querySelector('[data-axis-scrub]');
+  if (!section) return;
+  const video = section.querySelector('video');
+  if (!video) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduceMotion.matches) {
+    video.controls = true;
+    video.muted = false;
+    return;
+  }
+
+  let duration = 0;
+  let frame = 0;
+  let lastTime = -1;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  const update = () => {
+    frame = 0;
+    if (!duration || !Number.isFinite(duration)) return;
+    const rect = section.getBoundingClientRect();
+    const travel = Math.max(1, section.offsetHeight - window.innerHeight);
+    const progress = clamp(-rect.top / travel, 0, 1);
+    const target = progress * duration;
+    if (Math.abs(target - lastTime) > 0.035) {
+      try {
+        video.currentTime = target;
+        lastTime = target;
+      } catch (_) {
+        /* Metadata/seekable range may not be ready yet; next scroll retries. */
+      }
+    }
+  };
+
+  const requestUpdate = () => {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  };
+
+  video.addEventListener('loadedmetadata', () => {
+    duration = video.duration;
+    requestUpdate();
+  }, { once: true });
+  video.addEventListener('durationchange', () => {
+    if (Number.isFinite(video.duration)) duration = video.duration;
+  });
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+  reduceMotion.addEventListener?.('change', event => {
+    if (event.matches) window.location.reload();
+  });
+  requestUpdate();
+})();

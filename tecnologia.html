@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Cómo está construido AXIS: principios de arquitectura, apoyo en tecnología de código abierto, modelos externos y áreas que siguen en desarrollo.">
+  <meta name="description" content="Base tecnológica de AXIS y documentación pública de LibreChat.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="The AXIS Labs">
   <meta property="og:title" content="Tecnología — The AXIS Labs">
-  <meta property="og:description" content="Cómo está construido AXIS: principios de arquitectura, apoyo en tecnología de código abierto, modelos externos y áreas que siguen en desarrollo.">
+  <meta property="og:description" content="Base tecnológica de AXIS y documentación pública de LibreChat.">
   <title>Tecnología — The AXIS Labs</title>
   <link rel="stylesheet" href="assets/site.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tecnología — The AXIS Labs","description":"Cómo está construido AXIS: principios de arquitectura, apoyo en tecnología de código abierto, modelos externos y áreas que siguen en desarrollo.","inLanguage":"es","publisher":{"@type":"Organization","name":"The AXIS Labs"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tecnología — The AXIS Labs","description":"Base tecnológica de AXIS y documentación pública de LibreChat.","inLanguage":"es","publisher":{"@type":"Organization","name":"The AXIS Labs"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -53,20 +53,6 @@
     <p class="note">Buena parte de la base técnica de AXIS se apoya en componentes y tecnologías open source ya establecidas y mantenidas por comunidades activas. Construir sobre esa base nos permite dedicar nuestro tiempo a lo que realmente nos diferencia: la conversación, la filosofía Be Human y la experiencia con AXIS, no a resolver problemas que otros ya resolvieron.</p>
   </section>
 
-  <section class="section wrap" data-reveal>
-    <div class="models-grid">
-      <div>
-        <h2>El motor no es nuestro. La experiencia, sí.</h2>
-        <p class="lead">AXIS no entrena sus propios modelos de lenguaje desde cero. La configuración que describimos actualmente utiliza un proveedor externo de inferencia: NVIDIA NIM, con el modelo Nemotron Lightning. LibreChat actúa como plataforma de conversación y conexión; el modelo de IA lo ejecuta el proveedor externo. Cualquier cambio de proveedor que afecte a esta descripción deberá reflejarse aquí y en la información de privacidad.</p>
-      </div>
-      <div class="models-facts">
-        <div class="models-fact"><strong>Qué construimos nosotros</strong><p>La personalidad de AXIS, su memoria, sus herramientas y la filosofía que guía cómo responde.</p></div>
-        <div class="models-fact"><strong>Qué no construimos nosotros</strong><p>El modelo de lenguaje subyacente en sí.</p></div>
-        <div class="models-fact"><strong>Más detalle</strong><p>Los proveedores concretos que usamos y el tratamiento asociado se explican en nuestra <a href="privacidad.html">página de privacidad</a>.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="section wrap librechat-section" data-reveal aria-labelledby="librechat-title">
     <div class="section-heading">
       <p class="eyebrow">Base de software</p>
@@ -87,43 +73,19 @@
         <p>El proyecto documenta búsqueda web, carga de archivos y RAG para consultar documentos. Algunas funciones requieren servicios auxiliares, credenciales o configuración adicional.</p>
       </article>
     </div>
-    <p class="librechat-disclosure"><strong>Una distinción importante:</strong> que una función exista en LibreChat no significa que esté activada en AXIS. La disponibilidad real depende de los módulos, servicios y permisos que configuremos en nuestra instalación. No presentamos una capacidad de la plataforma base como una función activa de AXIS sin comprobarla.</p>
-    <p class="contact-pending">Fuentes públicas: <a href="https://www.librechat.ai/docs/features" target="_blank" rel="noopener noreferrer">funciones de LibreChat</a>, <a href="https://www.librechat.ai/docs/local/docker" target="_blank" rel="noopener noreferrer">despliegue Docker y servicios incluidos</a> y <a href="https://github.com/danny-avila/LibreChat/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">licencia MIT</a>.</p>
+    <p class="librechat-disclosure">Esta sección describe capacidades documentadas del proyecto LibreChat. No atribuye automáticamente todas esas funciones a la instalación de AXIS.</p>
+    <p class="librechat-disclosure">Documentación oficial: <a href="https://www.librechat.ai/docs/features" target="_blank" rel="noopener noreferrer">funciones de LibreChat</a>, <a href="https://www.librechat.ai/docs/local/docker" target="_blank" rel="noopener noreferrer">despliegue Docker y servicios incluidos</a> y <a href="https://github.com/danny-avila/LibreChat/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">licencia MIT</a>.</p>
   </section>
 
   <section class="section wrap" data-reveal>
     <div class="section-heading">
-      <h2>Un equipo de especialistas, no un solo asistente.</h2>
-      <p>AXIS no responde todo con una única voz. Detrás hay perfiles de agentes configurados para distintos tipos de conversación, coordinados por un agente principal que decide a quién delegar cada tarea.</p>
+      <h2>Agentes configurables.</h2>
+      <p>LibreChat documenta agentes reutilizables que pueden configurarse con instrucciones, archivos y herramientas. La plataforma también permite integrar herramientas externas mediante MCP y Actions.</p>
+      <p>Consulta la <a href="https://www.librechat.ai/docs/features/agents" target="_blank" rel="noopener noreferrer">documentación oficial de agentes</a> y la <a href="https://www.librechat.ai/docs/features/mcp" target="_blank" rel="noopener noreferrer">documentación de MCP</a>.</p>
     </div>
-    <ul class="building-list">
-      <li><strong>AXIS</strong><span>El agente principal. Investiga, planifica, ejecuta y coordina al resto del equipo cuando una tarea lo requiere.</span></li>
-      <li><strong>Danna</strong><span>Acompañamiento a personas mayores, incluyendo Alzheimer y otras formas de demencia.</span></li>
-      <li><strong>Sophie</strong><span>Apoyo emocional y escucha ante ansiedad, duelo, soledad y crisis emocionales.</span></li>
-      <li><strong>Marcos</strong><span>Orientación sobre salud física, síntomas y medicamentos de venta libre.</span></li>
-      <li><strong>Cristopher</strong><span>Negocios, finanzas y evaluación empresarial sin rodeos.</span></li>
-      <li><strong>Duvan</strong><span>Matemáticas avanzadas, estadística, física e ingeniería.</span></li>
-      <li><strong>Marlon</strong><span>Honestidad sin filtros, solo cuando el usuario la pide explícitamente.</span></li>
-      <li><strong>Emilia</strong><span>Tutoría académica, de primaria a estudios universitarios.</span></li>
-      <li><strong>Thomas</strong><span>Educación infantil a través del juego y la curiosidad.</span></li>
-      <li><strong>Isabela</strong><span>Filosofía, ética y las grandes preguntas existenciales.</span></li>
-      <li><strong>Ricardo</strong><span>Investigación profunda y análisis de alta complejidad.</span></li>
-      <li><strong>Kriptón</strong><span>Enseña a armar el cubo Rubik con una demostración interactiva en pantalla. En desarrollo: nació de la petición de un usuario, como muestra de lo rápido que respondemos a lo que nuestra gente necesita.</span></li>
-    </ul>
   </section>
 
-  <section class="section wrap" data-reveal>
-    <div class="section-heading">
-      <h2>Lo que seguimos construyendo.</h2>
-      <p>AXIS está en desarrollo activo. Preferimos decir con claridad qué está en marcha en vez de dar la impresión de que todo está ya terminado.</p>
-    </div>
-    <ul class="building-list">
-      <li><strong>Memoria a largo plazo</strong><span>Que AXIS recuerde contexto relevante entre conversaciones, de forma que el usuario controle y pueda borrar.</span></li>
-      <li><strong>Más herramientas integradas</strong><span>Ampliar lo que AXIS puede hacer dentro de una conversación, más allá de responder texto.</span></li>
-      <li><strong>Auditoría técnica de privacidad</strong><span>Terminar de documentar con precisión todo lo que detallamos en nuestra página de privacidad.</span></li>
-      <li><strong>Disponibilidad en más plataformas</strong><span>Llevar AXIS más allá de donde está disponible hoy.</span></li>
-    </ul>
-  </section>
+
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
