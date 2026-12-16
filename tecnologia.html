@@ -57,7 +57,7 @@
     <div class="models-grid">
       <div>
         <h2>El motor no es nuestro. La experiencia, sí.</h2>
-        <p class="lead">AXIS no entrena sus propios modelos de lenguaje desde cero. Nos apoyamos en proveedores externos de inferencia de IA para dar respuesta a las conversaciones y seleccionamos entre ellos buscando equilibrio entre calidad, velocidad y coste accesible.</p>
+        <p class="lead">AXIS no entrena sus propios modelos de lenguaje desde cero. La configuración que describimos actualmente utiliza un proveedor externo de inferencia: NVIDIA NIM, con el modelo Nemotron Lightning. LibreChat actúa como plataforma de conversación y conexión; el modelo de IA lo ejecuta el proveedor externo. Cualquier cambio de proveedor que afecte a esta descripción deberá reflejarse aquí y en la información de privacidad.</p>
       </div>
       <div class="models-facts">
         <div class="models-fact"><strong>Qué construimos nosotros</strong><p>La personalidad de AXIS, su memoria, sus herramientas y la filosofía que guía cómo responde.</p></div>
@@ -65,13 +65,36 @@
         <div class="models-fact"><strong>Más detalle</strong><p>Los proveedores concretos que usamos y el tratamiento asociado se explican en nuestra <a href="privacidad.html">página de privacidad</a>.</p></div>
       </div>
     </div>
-    <p class="contact-pending">Usamos LibreChat como base de nuestra plataforma.</p>
+  </section>
+
+  <section class="section wrap librechat-section" data-reveal aria-labelledby="librechat-title">
+    <div class="section-heading">
+      <p class="eyebrow">Base de software</p>
+      <h2 id="librechat-title">LibreChat: una base abierta y documentada.</h2>
+      <p>AXIS utiliza <a href="https://github.com/danny-avila/LibreChat" target="_blank" rel="noopener noreferrer">LibreChat</a> como base de su plataforma. LibreChat es software de código abierto publicado bajo licencia MIT. Proporciona la capa de aplicación —la experiencia de conversación y la conexión con proveedores—, pero no es el modelo de inteligencia artificial ni lo ejecuta por sí mismo.</p>
+    </div>
+    <div class="architecture-grid">
+      <article class="architecture-item">
+        <h3>Conversación y cuentas</h3>
+        <p>La plataforma documenta funciones para organizar conversaciones, gestionar sesiones y configurar autenticación y controles de acceso. Su comportamiento concreto depende de la versión y de la configuración de cada instalación.</p>
+      </article>
+      <article class="architecture-item">
+        <h3>Agentes e integraciones</h3>
+        <p>LibreChat permite configurar agentes con instrucciones, archivos y herramientas. También documenta integraciones mediante MCP y Actions para conectar servicios externos cuando se configuran.</p>
+      </article>
+      <article class="architecture-item">
+        <h3>Búsqueda y archivos</h3>
+        <p>El proyecto documenta búsqueda web, carga de archivos y RAG para consultar documentos. Algunas funciones requieren servicios auxiliares, credenciales o configuración adicional.</p>
+      </article>
+    </div>
+    <p class="librechat-disclosure"><strong>Una distinción importante:</strong> que una función exista en LibreChat no significa que esté activada en AXIS. La disponibilidad real depende de los módulos, servicios y permisos que configuremos en nuestra instalación. No presentamos una capacidad de la plataforma base como una función activa de AXIS sin comprobarla.</p>
+    <p class="contact-pending">Fuentes públicas: <a href="https://www.librechat.ai/docs/features" target="_blank" rel="noopener noreferrer">funciones de LibreChat</a>, <a href="https://www.librechat.ai/docs/local/docker" target="_blank" rel="noopener noreferrer">despliegue Docker y servicios incluidos</a> y <a href="https://github.com/danny-avila/LibreChat/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">licencia MIT</a>.</p>
   </section>
 
   <section class="section wrap" data-reveal>
     <div class="section-heading">
       <h2>Un equipo de especialistas, no un solo asistente.</h2>
-      <p>AXIS no responde todo con una única voz. Detrás hay un conjunto de agentes especializados, cada uno entrenado para un tipo de conversación distinto, coordinados por un agente principal que decide a quién delegar cada tarea.</p>
+      <p>AXIS no responde todo con una única voz. Detrás hay perfiles de agentes configurados para distintos tipos de conversación, coordinados por un agente principal que decide a quién delegar cada tarea.</p>
     </div>
     <ul class="building-list">
       <li><strong>AXIS</strong><span>El agente principal. Investiga, planifica, ejecuta y coordina al resto del equipo cuando una tarea lo requiere.</span></li>
